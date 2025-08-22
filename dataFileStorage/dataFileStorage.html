@@ -1,0 +1,36 @@
+<template>
+    <lightning-card title="Data Storage & File Storage" icon-name="standard:database">
+        <div class="slds-p-around_medium">
+            <template if:true={storageBreakdown}>
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-2">
+                        <h3>Top Data Objects</h3>
+                        <lightning-datatable
+                            key-field="id"
+                            data={storageBreakdown.topObjects}
+                            columns={objectColumns}
+                            hide-checkbox-column>
+                        </lightning-datatable>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <h3>Top File Repositories</h3>
+                        <lightning-datatable
+                            key-field="id"
+                            data={storageBreakdown.topFiles}
+                            columns={fileColumns}
+                            hide-checkbox-column>
+                        </lightning-datatable>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas lwc:dom="manual" data-id="objectBar"></canvas>
+                </div>
+            </template>
+
+            <template if:true={loading}>
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </template>
+        </div>
+    </lightning-card>
+</template>

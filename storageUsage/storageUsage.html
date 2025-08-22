@@ -1,0 +1,27 @@
+<template>
+    <lightning-card title="Object Storage Dashboard" icon-name="standard:database">
+        <template if:true={data}>
+
+            <!-- Pie Chart on top -->
+            <div class="slds-m-around_medium" style="height: 300px;">
+                <canvas class="pieChart"></canvas>
+            </div>
+
+            <!-- Datatable with progress bars in Used % column -->
+            <lightning-datatable
+                key-field="objectName"
+                data={data}
+                columns={columns}
+                hide-checkbox-column
+                onsort={handleSort}>
+            </lightning-datatable>
+
+        </template>
+
+        <template if:true={error}>
+            <div class="slds-text-color_error slds-p-around_medium">
+                {errorMessage}
+            </div>
+        </template>
+    </lightning-card>
+</template>

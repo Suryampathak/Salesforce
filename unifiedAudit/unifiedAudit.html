@@ -1,0 +1,58 @@
+<template>
+  <lightning-card title="Unified View — Salesforce Auditing" icon-name="standard:report">
+    <div class="slds-p-around_medium">
+      <lightning-tabset active-tab-value={activeTab} onactive={handleTabActive}>
+        <lightning-tab label="Storage Summary" value="storageSummary">
+          <div class="tab-content">
+            <template if:true={storageSummary}>
+              <p class="slds-text-body_regular">Total Data Storage: <strong>{storageSummary.totalDataStorageLabel}</strong></p>
+              <p class="slds-text-body_regular">Total File Storage: <strong>{storageSummary.totalFileStorageLabel}</strong></p>
+
+              <div class="chart-container">
+                <canvas lwc:dom="manual" data-id="storageDonut"></canvas>
+              </div>
+
+              <lightning-datatable
+                key-field="id"
+                data={storageSummary.usageByLicense}
+                columns={licenseColumns}
+                hide-checkbox-column
+              ></lightning-datatable>
+            </template>
+            <template if:true={loadingStorageSummary}>
+              <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </template>
+          </div>
+        </lightning-tab>
+
+        <lightning-tab label="Data Storage & File Storage" value="dataFileStorage">
+          <div class="tab-content">
+            <template if:true={storageBreakdown}>
+              <p class="slds-text-body_regular">Breakdown by object and files (top contributors)</p>
+
+              <div class="grid-row">
+                <div class="grid-col">
+                  <h3>Top Data Objects</h3>
+                  <lightning-datatable key-field="id" data={storageBreakdown.topObjects} columns={objectColumns} hide-checkbox-column></lightning-datatable>
+                </div>
+                <div class="grid-col">
+                  <h3>Top File Repositories</h3>
+                  <lightning-datatable key-field="id" data={storageBreakdown.topFiles} columns={fileColumns} hide-checkbox-column></lightning-datatable>
+                </div>
+              </div>
+
+              <div class="chart-container">
+                <canvas lwc:dom="manual" data-id="objectBar"></canvas>
+              </div>
+
+            </template>
+            <template if:true={loadingStorageBreakdown}>
+              <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </template>
+          </div>
+        </lightning-tab>
+
+      </lightning-tabset>
+    </div>
+  </lightning-card>
+</template>

@@ -1,0 +1,25 @@
+<template>
+    <lightning-card title="Storage Summary">
+        <div class="slds-p-around_medium">
+            <lightning-button-group>
+                <lightning-button label="Refresh" onclick={handleRefresh}></lightning-button>
+            </lightning-button-group>
+            <div class="summary-grid slds-m-top_medium">
+                <div>
+                    <h3>Org storage (Limits API)</h3>
+                    <p>If your org supports the REST Limits API we fetch totals directly.</p>
+                    <template if:true={limitsData}>
+                        <p><strong>Data Storage (MB)</strong>: {limitsData.dataStorageMBUsed} / {limitsData.dataStorageMBLimit}</p>
+                        <p><strong>File Storage (MB)</strong>: {limitsData.fileStorageMBUsed} / {limitsData.fileStorageMBLimit}</p>
+                    </template>
+                    <template if:true={limitsError}>
+                        <p class="slds-text-color_error">{limitsError}</p>
+                    </template>
+                </div>
+                <div>
+                    <canvas lwc:dom="manual" class="chart" data-id="storageChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+</template>

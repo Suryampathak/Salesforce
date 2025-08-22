@@ -1,0 +1,10 @@
+.chart-container {
+    max-width: 400px; /* adjust width */
+    max-height: 400px; /* adjust height */
+    margin: 0 auto; /* center horizontally */
+}
+
+.pieChart {
+    width: 100% !important;
+    height: 100% !important;
+}
